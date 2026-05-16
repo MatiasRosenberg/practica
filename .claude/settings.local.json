@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node *)",
+      "Bash(node.exe --check D:/practica/aprender.js)",
+      "Bash(cmd /c \"node --check D:/practica/aprender.js\")",
+      "Bash(cmd *)"
+    ]
+  }
+}

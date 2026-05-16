@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MateCraft - Tu Tienda de Mates</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="logo">🧉 MateCraft</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="aprender.html" class="btn-aprender">📖 Aprender a Programar</a></li>
+        </ul>
+        <button class="btn-carrito" onclick="toggleCarrito()">
+            🛒 <span id="contador-carrito">0</span>
+        </button>
+    </nav>
+
+    <!-- CARRITO LATERAL -->
+    <div class="carrito-sidebar" id="carrito-sidebar">
+        <div class="carrito-header">
+            <h3>🛒 Tu Carrito</h3>
+            <button onclick="toggleCarrito()">✕</button>
+        </div>
+        <div class="carrito-items" id="carrito-items">
+            <p class="carrito-vacio">Tu carrito está vacío 🧉</p>
+        </div>
+        <div class="carrito-total">
+            <strong>Total: $<span id="total-precio">0</span></strong>
+            <button class="btn-comprar" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleCarrito()"></div>
+
+    <!-- SECCIÓN HERO (presentación principal) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>El Mejor Mate,<br>a Tu Medida</h1>
+            <p>Descubrí nuestra colección de mates artesanales,<br>yerbas premium y accesorios</p>
+            <a href="#productos" class="btn-primario">Ver Productos</a>
+        </div>
+        <div class="hero-imagen">🧉</div>
+    </section>
+
+    <!-- SECCIÓN DE PRODUCTOS -->
+    <section class="productos" id="productos">
+        <h2>Nuestros Productos</h2>
+        <p class="subtitulo">Elegí el mate perfecto para vos</p>
+        <!-- Los productos se generan automáticamente con JavaScript -->
+        <div class="grid-productos" id="grid-productos"></div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+        <h2>¿Por qué MateCraft?</h2>
+        <div class="caracteristicas">
+            <div class="caracteristica">
+                <span class="icono">🌿</span>
+                <h3>100% Natural</h3>
+                <p>Todos nuestros productos son naturales y artesanales</p>
+            </div>
+            <div class="caracteristica">
+                <span class="icono">🚚</span>
+                <h3>Envío Gratis</h3>
+                <p>En compras mayores a $5000</p>
+            </div>
+            <div class="caracteristica">
+                <span class="icono">⭐</span>
+                <h3>Calidad Premium</h3>
+                <p>Seleccionados por expertos materos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p>🧉 MateCraft &copy; 2024 · Hecho con amor y yerba</p>
+        <p>
+            <a href="aprender.html">¿Querés aprender a programar esta página? ¡Hacé clic acá!</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

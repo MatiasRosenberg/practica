@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender a Programar - MateCraft</title>
+    <link rel="stylesheet" href="aprender.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <nav class="navbar-aprender">
+        <a href="index.html" class="btn-volver">← Ver la Tienda</a>
+        <h1>📖 Aprendé a Programar</h1>
+        <span class="lenguajes-badge">HTML · CSS · JavaScript</span>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL: editor (izquierda) + preview (derecha) -->
+    <div class="contenedor-principal">
+
+        <!-- ============ PANEL IZQUIERDO: EDITOR ============ -->
+        <div class="panel-editor">
+
+            <!-- Pestañas para cambiar entre lenguajes -->
+            <div class="tabs">
+                <button class="tab tab-html activo" data-lang="html" onclick="cambiarTab('html')">
+                    📄 HTML
+                </button>
+                <button class="tab tab-css" data-lang="css" onclick="cambiarTab('css')">
+                    🎨 CSS
+                </button>
+                <button class="tab tab-js" data-lang="js" onclick="cambiarTab('js')">
+                    ⚡ JavaScript
+                </button>
+            </div>
+
+            <!-- Descripción del lenguaje activo -->
+            <div class="info-lenguaje" id="info-lenguaje"></div>
+
+            <!-- El editor de texto (donde se escribe código) -->
+            <div class="editor-wrapper">
+                <div class="numeros-linea" id="numeros-linea"></div>
+                <textarea
+                    class="editor-codigo"
+                    id="editor-codigo"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    oninput="sincronizarNumeros()"
+                    onscroll="sincronizarScroll()"
+                ></textarea>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="barra-acciones">
+                <button class="btn-ejecutar" onclick="ejecutarCodigo()">▶ Ejecutar</button>
+                <button class="btn-reset"    onclick="resetearCodigo()">↺ Restablecer</button>
+                <span class="tip">💡 Modificá el código y hacé clic en <strong>Ejecutar</strong></span>
+            </div>
+
+            <!-- Ejercicios sugeridos -->
+            <div class="panel-ejercicios">
+                <h3>📈 Tu progreso</h3>
+                <div id="lista-ejercicios"></div>
+            </div>
+        </div>
+
+        <!-- ============ PANEL DERECHO: PREVIEW + EXPLICACIÓN ============ -->
+        <div class="panel-derecho">
+
+            <!-- Vista previa del resultado -->
+            <div class="panel-preview">
+                <div class="preview-barra">
+                    <div class="preview-dots">
+                        <span class="dot rojo"></span>
+                        <span class="dot amarillo"></span>
+                        <span class="dot verde"></span>
+                    </div>
+                    <span>👁 Vista Previa en tiempo real</span>
+                </div>
+                <iframe id="preview" class="iframe-preview"></iframe>
+            </div>
+
+            <!-- Panel de conceptos / explicaciones -->
+            <div class="panel-explicacion">
+                <div id="explicacion-titulo"></div>
+                <div id="lista-conceptos"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="aprender.js"></script>
+</body>
+</html>
