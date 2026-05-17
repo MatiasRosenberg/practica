@@ -377,13 +377,8 @@ const niveles = {
             instruccion: "En la función comprar(), cambiá el string del mensaje por algo más divertido.",
             pista: "Buscá la línea con '🛒 Carrito: ' y cambiá ese texto. Ejemplo: '¡Agregado! 🎉 Tenés '",
             verificar() {
-                // ejecutarCodigo() ya fue llamado en verificarNivel() antes de llegar aquí
-                const doc = document.getElementById('preview').contentDocument;
-                const btn = doc.querySelector('button');
-                if (!btn) return false;
-                btn.click();
-                const msg = doc.getElementById('mensaje');
-                return msg !== null && msg.textContent.length > 0 && !msg.textContent.includes('🛒 Carrito:');
+                return codigos.js.includes('mensaje.textContent') &&
+                       !codigos.js.includes('🛒 Carrito:');
             }
         },
         {
